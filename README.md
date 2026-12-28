@@ -4,6 +4,10 @@ Per-process GPU usage on Windows: each process's share of every GPU's engines an
 
 64-bit Windows only.
 
+```sh
+cargo add procgpu
+```
+
 ```rust
 use std::{thread, time::Duration};
 
