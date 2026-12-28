@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Rust ${{ matrix.toolchain }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        toolchain: ["1.100", stable]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          rustup toolchain install ${{ matrix.toolchain }} --profile minimal --component rustfmt --component clippy --no-self-update
+          rustup default ${{ matrix.toolchain }}
+      - name: Format
+        if: matrix.toolchain != 'stable'
+        run: cargo fmt --check
+      - name: Lint
+        if: matrix.toolchain != 'stable'
+        run: |
+          cargo clippy --all-targets -- -D warnings
+          cargo clippy --all-targets --features nvidia -- -D warnings
+      - name: Test
+        run: |
+          cargo test
+          cargo test --features nvidia
+      - name: Docs
+        run: cargo doc --no-deps
