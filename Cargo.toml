@@ -1,0 +1,46 @@
+[package]
+name = "procgpu"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+description = "Per-process GPU engine and memory usage on Windows, with CPU time, memory and I/O"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/CloudEVA/procgpu"
+keywords = ["windows", "gpu", "process", "monitoring", "performance"]
+categories = ["os::windows-apis", "hardware-support"]
+publish = false
+
+[package.metadata.docs.rs]
+default-target = "x86_64-pc-windows-msvc"
+targets = ["x86_64-pc-windows-msvc"]
+all-features = true
+
+[features]
+# temperature, fan speed and power of NVIDIA GPUs
+nvidia = ["dep:nvml-wrapper"]
+
+[dependencies]
+nvml-wrapper = { version = "0.13.0", optional = true }
+
+[dependencies.windows-sys]
+version = "0.101.0"
+features = [
+    "Wdk_Graphics_Direct3D",
+    "Wdk_System_SystemInformation",
+    "Win32_Foundation",
+    "Win32_System_Performance",
+    "Win32_System_ProcessStatus",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_WindowsProgramming",
+]
+
+[dev-dependencies.windows-sys]
+version = "0.101.0"
+features = ["Win32_System_RemoteDesktop"]
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
