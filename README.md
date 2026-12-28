@@ -57,7 +57,7 @@ Engine usage, CPU time and I/O are measured between two calls. Memory is read at
 - **Skipped counters**: a new engine counter is not used if its value is negative or larger than the interval, because Windows does not always start it at zero. A known counter that was missing from the previous call is not used either, because its difference spans more than the interval. Both are counted in `left_out` and used from the next call on.
 - **GPU memory** that processes share is counted in each of them, so the per-process values can add up to more than the GPU's own.
 - **Software and display-only adapters** are skipped, because there is no GPU behind them. Until the adapter list and the adapter's own query have succeeded, one can still be listed, without a name, because its type is not known. Compute-only devices such as NPUs are listed as GPUs.
-- **A removed GPU** stays listed for up to ten minutes, without usage, if another GPU remains, because the GPU list is only read again after that time.
+- **A removed GPU** stays listed for up to ten minutes, without usage, because the GPU list is only read again after that time.
 
 ### Processes and CPU time
 
