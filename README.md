@@ -57,4 +57,4 @@ Engine usage, CPU time and I/O are measured between two calls. Memory is read at
 
 ## License
 
-Licensed under either of MIT or Apache-2.0, at your option.
+Licensed under either of MIT or Apache-2.0.
