@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        toolchain: ["1.100", stable]
+        toolchain: ["1.88", "1.100", stable]
     steps:
       - uses: actions/checkout@v4
       - name: Toolchain
@@ -23,10 +23,10 @@ jobs:
           rustup toolchain install ${{ matrix.toolchain }} --profile minimal --component rustfmt --component clippy --no-self-update
           rustup default ${{ matrix.toolchain }}
       - name: Format
-        if: matrix.toolchain != 'stable'
+        if: matrix.toolchain == '1.100'
         run: cargo fmt --check
       - name: Lint
-        if: matrix.toolchain != 'stable'
+        if: matrix.toolchain == '1.100'
         run: |
           cargo clippy --all-targets -- -D warnings
           cargo clippy --all-targets --features nvidia -- -D warnings

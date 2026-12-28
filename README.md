@@ -34,6 +34,14 @@ for (source, why) in sample.sources.failed() {
 }
 ```
 
+Example output, with invented process names:
+
+```text
+ 64.2 % 3D game.exe (pid 4312)
+ 12.5 % Video Decode player.exe (pid 9120)
+  2.3 % 3D dwm.exe (pid 1480)
+```
+
 Engine usage, CPU time and I/O are measured between two calls. Memory is read at the time of the call. Processes are sorted by pid. Engines of the same kind on one GPU are reported together: `busy` is their combined running time, and `busiest_pct` is the share of the interval the busiest one was running. Two engines that each run for 0.5 s of a 1 s interval give a `busy` of 1 s and a `busiest_pct` of 50%.
 
 ## Limits

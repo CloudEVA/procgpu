@@ -1,8 +1,8 @@
 [package]
 name = "procgpu"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
-rust-version = "1.100"
+rust-version = "1.88"
 description = "Per-process GPU engine and memory usage on Windows, with CPU time, memory and I/O"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/CloudEVA/procgpu"
